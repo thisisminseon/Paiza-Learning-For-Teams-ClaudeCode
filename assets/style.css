@@ -1,0 +1,275 @@
+/* =========================================================
+   ダッシュボード全体のスタイル
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap");
+
+/* ---- 色・形の共通設定 ---- */
+:root {
+  --accent: #6e5bf0;          /* メインの紫 */
+  --accent-soft: #eeedfb;     /* 淡い紫（タグの背景など） */
+  --text-main: #1f1f2e;
+  --text-sub: #6b6b80;
+  --card-bg: #ffffff;
+  --card-radius: 28px;
+  --card-shadow: 0 6px 24px rgba(110, 91, 240, 0.08);
+  --card-shadow-hover: 0 14px 44px rgba(110, 91, 240, 0.28);
+  --font-body: "Noto Sans JP", "Noto Sans KR", sans-serif;
+  --font-number: "Outfit", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+
+/* ---- 背景：上部の紫〜水色のグラデーションから、下に向かって淡いグレーへ ---- */
+.stApp {
+  background:
+    radial-gradient(ellipse 60% 420px at 100% 0, rgba(190, 220, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #8f7cf8 0, #a9a4fb 260px, #d9d8fb 520px, #f7f7fb 760px);
+  font-family: var(--font-body);
+  color: var(--text-main);
+}
+
+/* Streamlit 標準のヘッダーを透明にして背景を見せる */
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* 本文の幅と余白 */
+[data-testid="stMainBlockContainer"] {
+  max-width: 1120px;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+/* =========================================================
+   見出しの飾りアイコン（四つの円）
+   画像を使わず、円形のグラデーション4つを重ねて描く
+   --s: アイコンの大きさ / color: アイコンの色
+   ========================================================= */
+
+.clover-icon {
+  --r: calc(var(--s) * 0.225);
+  width: var(--s);
+  height: var(--s);
+  margin: 0 auto;
+  background:
+    radial-gradient(circle var(--r) at 50% 27.5%, currentColor 97%, transparent 100%),
+    radial-gradient(circle var(--r) at 50% 72.5%, currentColor 97%, transparent 100%),
+    radial-gradient(circle var(--r) at 27.5% 50%, currentColor 97%, transparent 100%),
+    radial-gradient(circle var(--r) at 72.5% 50%, currentColor 97%, transparent 100%);
+}
+
+/* =========================================================
+   ヒーロー（ページ上部のタイトル部分）
+   ========================================================= */
+
+.hero {
+  text-align: center;
+  color: #ffffff;
+  padding: 1.5rem 1rem 1rem;
+}
+
+.hero-icon {
+  --s: 40px;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  margin: 0.9rem auto 0;
+  max-width: 640px;
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.8;
+}
+
+/* =========================================================
+   セクション見出し
+   ========================================================= */
+
+/* 上の余白を広めにとり、前のセクションとの区切りをはっきりさせる */
+.section-header {
+  text-align: center;
+  margin: 3rem 0 2rem;
+}
+
+/* セクション内の小見出し（統計サマリーなど） */
+.sub-header {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1.5rem 0 0.25rem;
+  padding: 0;
+}
+
+.section-header .section-icon {
+  --s: 30px;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+  padding: 0;
+}
+
+.section-header p {
+  margin: 0.75rem auto 0;
+  max-width: 620px;
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+/* =========================================================
+   カード共通（指標カード・グラフカード）
+   マウスを乗せると少し浮き上がり、紫の光が柔らかく広がる
+   ========================================================= */
+
+.kpi-card,
+[class*="st-key-card_"] {
+  background: var(--card-bg);
+  border: 1px solid rgba(110, 91, 240, 0.08);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.kpi-card:hover,
+[class*="st-key-card_"]:hover {
+  border-color: rgba(110, 91, 240, 0.35);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* =========================================================
+   指標カード（最新月の数値）
+   ========================================================= */
+
+.kpi-grid {
+  display: grid;
+  /* 画面幅に合わせて自動で列数が変わる（スマホでは1列） */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  padding: 1.6rem 1.75rem;
+}
+
+/* 指標カードは少し大きくなる */
+.kpi-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.kpi-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.kpi-value {
+  font-family: var(--font-number);
+  font-size: clamp(2.2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+  margin: 0.35rem 0 0.9rem;
+}
+
+/* 丸いタグ（前月差など） */
+.pill {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   グラフカード
+   グラフ上のマウス位置がずれないよう、拡大はせず浮き上がるだけにする
+   ========================================================= */
+
+[class*="st-key-card_"] {
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+
+[class*="st-key-card_"]:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================================
+   データ表・出典
+   ========================================================= */
+
+/* カード内の見出し（グラフのタイトルと同じ大きさ・太さ） */
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 0.35rem 0 0.25rem;
+}
+
+/* データ表のカードは下にも余白をとる */
+.st-key-card_cpi_table {
+  padding-bottom: 1.25rem !important;
+}
+
+[data-testid="stCaptionContainer"] {
+  text-align: center;
+  color: var(--text-sub);
+}
+
+/* =========================================================
+   スマートフォン向けの調整
+   ========================================================= */
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero {
+    padding: 0.5rem 0.25rem 2rem;
+  }
+
+  .kpi-card {
+    padding: 1.25rem 1.35rem;
+  }
+
+  :root {
+    --card-radius: 22px;
+  }
+}
+
+/* 動きを減らす設定の閲覧者には、アニメーションをしない */
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card,
+  [class*="st-key-card_"] {
+    transition: none;
+  }
+
+  .kpi-card:hover,
+  [class*="st-key-card_"]:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,8 @@
+# Streamlit のテーマ設定
+# デザインに合わせてライトテーマに固定し、基本色を紫系にそろえる
+[theme]
+base = "light"
+primaryColor = "#6E5BF0"
+backgroundColor = "#F7F7FB"
+secondaryBackgroundColor = "#EEEDFB"
+textColor = "#1F1F2E"

@@ -1,0 +1,16 @@
+# ===== 機密情報（APIキーなど）=====
+# Git には絶対にコミットしないこと
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Claude Code の個人用設定（共有用の .claude/settings.json はコミットする）
+.claude/settings.local.json
+
+# ===== Python のキャッシュ =====
+__pycache__/
+*.pyc
+
+# ===== OS が自動で作るファイル =====
+.DS_Store
+Thumbs.db
