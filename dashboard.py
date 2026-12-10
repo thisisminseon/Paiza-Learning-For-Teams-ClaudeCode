@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from fetch_ci import render_ci_section
 from fetch_cpi import render_cpi_section
 from i18n import DEFAULT_LANG, t
-from ui import hero, load_css
+from ui import footer, hero, load_css
 
 # .env ファイルから環境変数を読み込む
 load_dotenv()
@@ -51,3 +51,6 @@ render_cpi_section(ESTAT_API_KEY, lang)
 
 # 景気動向指数（一致指数）の推移
 render_ci_section(ESTAT_API_KEY, lang)
+
+# ページ下部のクレジット表記（e-Stat API の利用規約で表示が求められている）
+footer(t("estat_credit", lang))

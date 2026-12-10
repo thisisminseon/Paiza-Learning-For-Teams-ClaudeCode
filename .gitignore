@@ -3,6 +3,8 @@
 .env
 .env.*
 .streamlit/secrets.toml
+# 設定例のファイル（実際のキーは入っていない）だけはコミットする
+!.env.example
 
 # Claude Code の個人用設定（共有用の .claude/settings.json はコミットする）
 .claude/settings.local.json

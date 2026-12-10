@@ -56,6 +56,11 @@ def section_header(title: str, description: str) -> None:
     )
 
 
+def footer(text: str) -> None:
+    """ページ下部のフッター（クレジット表記など）を表示する。"""
+    st.html(f'<footer class="page-footer">{escape(text)}</footer>')
+
+
 def sub_header(title: str) -> None:
     """セクション内の小見出し（統計サマリーなど）を表示する。"""
     st.html(f'<h3 class="sub-header">{escape(title)}</h3>')
